@@ -34,7 +34,7 @@ export class UserController {
     @Get('/sample-redirect')
     @Redirect('/api/users/sample')
     sampleRedirect() {
-        // 
+        //
     }
 
     @Get('/hello')
@@ -43,6 +43,11 @@ export class UserController {
         @Query('last_name') last_name: string,
     ) {
         return `Hello ${first_name} ${last_name}`;
+    }
+
+    @Get('/say')
+    async getName(@Query('name') name: string) {
+        return `Hello ${name}`;
     }
 
     @Get(':id')
