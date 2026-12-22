@@ -7,10 +7,24 @@ import {
     Post,
     Query,
     Redirect,
+    Req,
+    Res,
 } from '@nestjs/common';
+import type { Request, Response } from 'express';
 
 @Controller('/api/users')
 export class UserController {
+    @Get('/set-cookie')
+    setCookie(@Query('name') name: string, @Res() response: Response) {
+        response.cookie('name', name);
+        return response.status(200).send('OK');
+    }
+
+    @Get('/get-cookie')
+    getCookie(@Req() request: Request) {
+        return request.cookies['name'];
+    }
+
     @Post() //akan mengarah ke api/users
     post() {
         return 'POST';
