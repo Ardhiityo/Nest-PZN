@@ -14,6 +14,14 @@ import type { Request, Response } from 'express';
 
 @Controller('/api/users')
 export class UserController {
+    @Get('/template')
+    template(@Query('name') name: string, @Res() response: Response) {
+        return response.render('index.html', {
+            title: 'Template Engine',
+            name,
+        });
+    }
+
     @Get('/set-cookie')
     setCookie(@Query('name') name: string, @Res() response: Response) {
         response.cookie('name', name);
