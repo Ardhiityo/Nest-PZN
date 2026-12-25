@@ -20,7 +20,15 @@ describe('AppController (e2e)', () => {
     return request(app.getHttpServer())
       .get('/')
       .expect(200)
-      .expect('Hello World!');
+      .expect('Hello Worlds!');
+  });
+
+  it('should get say hello response', () => {
+    return request(app.getHttpServer())
+      .get('/api/users/sample-response')
+      .expect(200, {
+        data: 'Sample JSONs',
+      });
   });
 
   afterEach(async () => {
