@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 
 export class Connection {
     getName(): string | null {
@@ -16,6 +17,15 @@ export class MySQLConnection extends Connection {
 @Injectable()
 export class MongoDBConnection extends Connection {
     getName() {
-        return 'MySQL';
+        return 'MongoDB';
+    }
+}
+
+export function createConnection(configService: ConfigService) {
+    console.log(configService.get('DATABASE'));
+    if (configService.get('DATABASE') == 'mysql') {
+        return new MySQLConnection();
+    } else {
+        return new MongoDBConnection();
     }
 }

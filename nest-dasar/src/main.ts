@@ -3,6 +3,7 @@ import { AppModule, ObserveInstrument } from './app.module';
 import cookieParser from 'cookie-parser';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import mustacheExpress from 'mustache-express';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -12,6 +13,8 @@ async function bootstrap() {
   app.set('view engine', 'html');
   app.set('views', __dirname + '/../views');
   app.use(cookieParser('MY SECRET'));
-  await app.listen(process.env.PORT ?? 3000);
+
+  const configService = app.get(ConfigService);
+  await app.listen(configService.get('APP_PORT') || 3000);
 }
 void bootstrap();
