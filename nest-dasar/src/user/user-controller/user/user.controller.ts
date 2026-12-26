@@ -3,6 +3,8 @@ import {
     Get,
     Header,
     HttpCode,
+    Inject,
+    Optional,
     Param,
     Post,
     Query,
@@ -11,9 +13,24 @@ import {
     Res,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
+import { UserService } from '../../user/user.service';
 
 @Controller('/api/users')
 export class UserController {
+
+    // property injection
+    // @Inject() // jika tanpa optional wajib inject user service
+    // @Optional() // // jika optional tidak wajib inject user service
+    // private userService: UserService;
+
+    // direkomendasikan menggunakan constructor untuk inject 
+    constructor(private userService: UserService) { }
+
+    @Get('/say')
+    async getName(@Query('name') name: string) {
+        return this.userService.sayHello(name);
+    }
+
     @Get('/template')
     template(@Query('name') name: string, @Res() response: Response) {
         return response.render('index.html', {
@@ -65,11 +82,6 @@ export class UserController {
         @Query('last_name') last_name: string,
     ) {
         return `Hello ${first_name} ${last_name}`;
-    }
-
-    @Get('/say')
-    async getName(@Query('name') name: string) {
-        return `Hello ${name}`;
     }
 
     @Get(':id')
