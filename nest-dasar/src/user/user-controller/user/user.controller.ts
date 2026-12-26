@@ -14,6 +14,9 @@ import {
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { UserService } from '../../user/user.service';
+import { Connection } from '../../connection/connection';
+import { MailService } from '../../mail/mail.service';
+import { UserRepository } from '../../user-repository/user-repository';
 
 @Controller('/api/users')
 export class UserController {
@@ -24,7 +27,21 @@ export class UserController {
     // private userService: UserService;
 
     // direkomendasikan menggunakan constructor untuk inject 
-    constructor(private userService: UserService) { }
+    constructor(
+        private userService: UserService,
+        private connection: Connection,
+        private mailService: MailService,
+        private userRepository: UserRepository,
+        @Inject('EmailService') private emailService: MailService
+    ) { }
+
+    @Get('/connection')
+    getConnection() {
+        this.emailService.send();
+        this.userRepository.createUser();
+        this.mailService.send();
+        console.log(this.connection.getName());
+    }
 
     @Get('/say')
     async getName(@Query('name') name: string) {
