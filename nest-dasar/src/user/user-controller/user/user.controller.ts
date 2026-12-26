@@ -17,6 +17,7 @@ import { UserService } from '../../user/user.service';
 import { Connection } from '../../connection/connection';
 import { MailService } from '../../mail/mail.service';
 import { UserRepository } from '../../user-repository/user-repository';
+import { MemberService } from '../../member/member.service';
 
 @Controller('/api/users')
 export class UserController {
@@ -32,7 +33,8 @@ export class UserController {
         private connection: Connection,
         private mailService: MailService,
         private userRepository: UserRepository,
-        @Inject('EmailService') private emailService: MailService
+        @Inject('EmailService') private emailService: MailService,
+        private memberService: MemberService
     ) { }
 
     @Get('/connection')
@@ -41,6 +43,13 @@ export class UserController {
         this.userRepository.createUser();
         this.mailService.send();
         console.log(this.connection.getName());
+    }
+
+    @Get('/module-ref')
+    getModuleRef() {
+        this.memberService.sendMail();
+        const connection = this.memberService.getConnectionName();
+        console.log(connection);
     }
 
     @Get('/say')

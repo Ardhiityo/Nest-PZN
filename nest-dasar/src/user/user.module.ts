@@ -8,11 +8,13 @@ import {
 } from './connection/connection';
 import { mailService, MailService } from './mail/mail.service';
 import { createUserRepository, UserRepository } from './user-repository/user-repository';
+import { MemberService } from './member/member.service';
 
 @Module({
   controllers: [UserController],
   providers: [
     UserService,
+    MemberService,
     {
       provide: Connection,
       useClass:
@@ -30,7 +32,7 @@ import { createUserRepository, UserRepository } from './user-repository/user-rep
     {
       provide: "EmailService",
       useExisting: MailService
-    }
+    },
   ],
 })
 export class UserModule { }
